@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeptaSpark — Architectural Logo Concepts (v2)</title>
+<style>
+  :root {
+    --primary: #EA580C;
+    --primary-dark: #FB923C;
+    --accent: #0F172A;
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --line: #E2E8F0;
+  }
+  body[data-theme="mono"] { --primary: #111827; --primary-dark: #F8FAFC; --accent: #111827; }
+  body[data-theme="midnight"] { --primary: #06B6D4; --primary-dark: #22D3EE; --accent: #0F172A; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--primary); margin-bottom: 6px;
+  }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -.03em; line-height: 1.1; }
+  .sub { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 600px; }
+  .switcher { display: flex; gap: 6px; flex-wrap: wrap; }
+  .switcher button {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .15s;
+  }
+  .switcher button.active { background: #0F172A; color: #fff; border-color: #0F172A; }
+  .back { display: inline-block; margin-bottom: 14px; font-size: 13px; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 22px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .tag { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--primary); }
+  h2 { margin: 2px 0 0; font-size: 20px; letter-spacing: -.02em; }
+  .dl { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dl a {
+    font-size: 11px; font-weight: 600; color: var(--muted); text-decoration: none;
+    border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px;
+  }
+  .dl a:hover { color: var(--ink); border-color: #94A3B8; }
+
+  .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stage {
+    border-radius: 12px; padding: 20px 12px 12px; display: flex; flex-direction: column;
+    align-items: center; gap: 8px; border: 1px solid var(--line);
+  }
+  .stage svg { width: 68px; height: 68px; }
+  .stage span { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .stage.light { background: #FFFFFF; }
+  .stage.cream { background: #FFF3EB; border-color: #FED7AA; }
+  .stage.dark { background: #0B1120; border-color: #1E293B; }
+  .stage.dark span { color: #94A3B8; }
+
+  .lockup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .lockup {
+    display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+    border-radius: 10px; border: 1px solid var(--line); background: #fff;
+  }
+  .lockup.dark-l { background: #0B1120; border-color: #1E293B; color: #fff; }
+  .lockup svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .wm { font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+  .wm span { font-weight: 500; opacity: .78; }
+
+  .stress {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 12px 14px; background: #F8FAFC; border: 1px solid var(--line); border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .s-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .s-item small { font-size: 9.5px; color: var(--muted); }
+  .app-ico { width: 42px; height: 42px; border-radius: 11px; background: #fff; border: 1px solid #E2E8F0; display: grid; place-items: center; }
+  .app-ico svg { width: 28px; height: 28px; }
+  .fav-32 svg { width: 24px; height: 24px; }
+  .fav-16 svg { width: 16px; height: 16px; }
+  .mono-box svg { width: 26px; height: 26px; }
+  .family { margin-left: auto; text-align: right; font-size: 11.5px; color: #334155; }
+  .family small { display: block; font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  .desc { margin: 0 0 6px; font-size: 13.5px; color: #334155; }
+  .why { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .why strong { color: var(--ink); }
+
+  footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body data-theme="flame">
+<div class="wrap">
+  <a class="back" href="index.html">← Back to original showcase</a>
+  <header>
+    <div>
+      <div class="eyebrow">SeptaSpark Technologies · Logo Exploration v2 (Conflict-Free Branch)</div>
+      <h1>Six sharper, architectural logo marks</h1>
+      <p class="sub">Fresh geometric alternatives designed to scale cleanly from 16px favicons to standees — no generic bursts, no cartoon shapes. Switch brand moods below to compare live.</p>
+    </div>
+    <div class="switcher" role="group" aria-label="Color palette preview">
+      <button type="button" class="active" data-set="flame">Flame (#EA580C)</button>
+      <button type="button" data-set="mono">Monochrome (#111)</button>
+      <button type="button" data-set="midnight">Midnight Cyan</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <span class="tag">RECOMMENDED · ARCHITECTURAL</span>
+        <h2>01 · Seventh Facet</h2>
+      </div>
+      <div class="dl">
+        <a href="logos/v2/prism.svg" download>Light SVG</a>
+        <a href="logos/v2/prism-dark.svg" download>Dark SVG</a>
+        <a href="logos/v2/prism-mono.svg" download>Mono SVG</a>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="var(--accent)" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg><span>Light</span></div>
+      <div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="var(--accent)" fill-opacity="1.00" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary)" fill-opacity="0.78" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary)" fill-opacity="0.94" stroke="#FFF3EB" stroke-width="2" stroke-linejoin="round"/></svg><span>Warm Cream</span></div>
+      <div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="#F8FAFC" fill-opacity="1.00" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary-dark)" fill-opacity="0.78" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary-dark)" fill-opacity="0.94" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary-dark)" fill-opacity="0.78" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary-dark)" fill-opacity="0.94" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary-dark)" fill-opacity="0.78" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary-dark)" fill-opacity="0.94" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/></svg><span>Dark UI</span></div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="var(--accent)" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg><span class="wm">Septa<span>Spark</span></span></div>
+      <div class="lockup dark-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="#F8FAFC" fill-opacity="1.00" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary-dark)" fill-opacity="0.78" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary-dark)" fill-opacity="0.94" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary-dark)" fill-opacity="0.78" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary-dark)" fill-opacity="0.94" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary-dark)" fill-opacity="0.78" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary-dark)" fill-opacity="0.94" stroke="#0B1120" stroke-width="2" stroke-linejoin="round"/></svg><span class="wm">Septa<span>Spark</span></span></div>
+    </div>
+
+    <div class="stress">
+      <div class="s-item"><div class="app-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="var(--accent)" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></div><small>App Icon</small></div>
+      <div class="s-item"><div class="fav-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="var(--accent)" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></div><small>32px Tab</small></div>
+      <div class="s-item"><div class="fav-16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="var(--accent)" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="var(--primary)" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="var(--primary)" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></div><small>16px</small></div>
+      <div class="s-item"><div class="mono-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><polygon points="60,12 97.53,30.07 68.68,41.98" fill="#111111" fill-opacity="1.00" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="97.53,30.07 106.8,70.68 79.5,55.55" fill="#111111" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="106.8,70.68 80.83,103.25 75.64,72.47" fill="#111111" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="80.83,103.25 39.17,103.25 60,80" fill="#111111" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="39.17,103.25 13.2,70.68 44.36,72.47" fill="#111111" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="13.2,70.68 22.47,30.07 40.5,55.55" fill="#111111" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><polygon points="22.47,30.07 60,12 51.32,41.98" fill="#111111" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></div><small>1-Color Print</small></div>
+      <div class="family">
+        <small>Sub-brand lockup test</small>
+        <div><b>Septa</b>Menu · <b>Septa</b>Events · <b>Spark</b> OS</div>
+      </div>
+    </div>
+
+    <p class="desc">A true 7-sided heptagon folded around a negative-space aperture. Mathematical, crisp at 16px, zero clipart feel.</p>
+    <p class="why"><strong>Why it works:</strong> Directly encodes “Septa” (7) without literal numbers or generic star bursts.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <span class="tag">BOLD · APP ICON READY</span>
+        <h2>02 · Ignition Monogram</h2>
+      </div>
+      <div class="dl">
+        <a href="logos/v2/blade.svg" download>Light SVG</a>
+        <a href="logos/v2/blade-dark.svg" download>Dark SVG</a>
+        <a href="logos/v2/blade-mono.svg" download>Mono SVG</a>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="var(--accent)"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary)"/>
+</svg><span>Light</span></div>
+      <div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="var(--accent)"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary)"/>
+</svg><span>Warm Cream</span></div>
+      <div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="#F8FAFC"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary-dark)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary-dark)"/>
+</svg><span>Dark UI</span></div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="var(--accent)"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary)"/>
+</svg><span class="wm">Septa<span>Spark</span></span></div>
+      <div class="lockup dark-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="#F8FAFC"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary-dark)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary-dark)"/>
+</svg><span class="wm">Septa<span>Spark</span></span></div>
+    </div>
+
+    <div class="stress">
+      <div class="s-item"><div class="app-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="var(--accent)"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary)"/>
+</svg></div><small>App Icon</small></div>
+      <div class="s-item"><div class="fav-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="var(--accent)"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary)"/>
+</svg></div><small>32px Tab</small></div>
+      <div class="s-item"><div class="fav-16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="var(--accent)"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="var(--primary)"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="var(--primary)"/>
+</svg></div><small>16px</small></div>
+      <div class="s-item"><div class="mono-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M20 24 H94 L72 50 H42 Z" fill="#111111"/>
+  <path d="M98 28 L52 96 H26 L66 42 H98 Z" fill="#111111"/>
+  <polygon points="88,74 95,85 106,88 95,91 88,102 83,91 72,88 83,85" fill="#111111"/>
+</svg></div><small>1-Color Print</small></div>
+      <div class="family">
+        <small>Sub-brand lockup test</small>
+        <div><b>Septa</b>Menu · <b>Septa</b>Events · <b>Spark</b> OS</div>
+      </div>
+    </div>
+
+    <p class="desc">Two interlocking precision blades creating a subtle S/7 vector paired with a sharp spark accent. High contrast and unforgettable.</p>
+    <p class="why"><strong>Why it works:</strong> Feels like a sharp engineering studio / devtools brand rather than a local template.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <span class="tag">CONCEPTUAL · AI-NATIVE</span>
+        <h2>03 · Seventh Sense Iris</h2>
+      </div>
+      <div class="dl">
+        <a href="logos/v2/aperture.svg" download>Light SVG</a>
+        <a href="logos/v2/aperture-dark.svg" download>Dark SVG</a>
+        <a href="logos/v2/aperture-mono.svg" download>Mono SVG</a>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="var(--accent)" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="var(--accent)"/></svg><span>Light</span></div>
+      <div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="var(--accent)" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="var(--accent)"/></svg><span>Warm Cream</span></div>
+      <div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="#F8FAFC" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="#F8FAFC"/></svg><span>Dark UI</span></div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="var(--accent)" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="var(--accent)"/></svg><span class="wm">Septa<span>Spark</span></span></div>
+      <div class="lockup dark-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="#F8FAFC" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary-dark)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="#F8FAFC"/></svg><span class="wm">Septa<span>Spark</span></span></div>
+    </div>
+
+    <div class="stress">
+      <div class="s-item"><div class="app-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="var(--accent)" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="var(--accent)"/></svg></div><small>App Icon</small></div>
+      <div class="s-item"><div class="fav-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="var(--accent)" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="var(--accent)"/></svg></div><small>32px Tab</small></div>
+      <div class="s-item"><div class="fav-16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="var(--accent)" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="var(--primary)" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="var(--primary)" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="var(--accent)"/></svg></div><small>16px</small></div>
+      <div class="s-item"><div class="mono-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><path d="M60 11 L88.11 19.86 L80.13 46.93 L64.99 36.52 Z" fill="#111111" fill-opacity="1"/><path d="M98.31 29.45 L108.9 56.95 L82.77 67.59 L81.47 49.26 Z" fill="#111111" fill-opacity="0.88"/><path d="M107.77 70.9 L92.88 96.33 L68.26 82.53 L81.78 70.09 Z" fill="#111111" fill-opacity="0.88"/><path d="M81.26 104.15 L52.09 108.36 L47.54 80.51 L65.69 83.32 Z" fill="#111111" fill-opacity="0.88"/><path d="M38.74 104.15 L17.26 83.97 L36.19 63.04 L45.32 78.99 Z" fill="#111111" fill-opacity="0.88"/><path d="M12.23 70.9 L14.61 41.53 L42.78 43.29 L36 60.36 Z" fill="#111111" fill-opacity="0.88"/><path d="M21.69 29.45 L46.14 13 L62.33 36.11 L44.76 41.46 Z" fill="#111111" fill-opacity="0.88"/><polygon points="60,47 63.54,56.46 73,60 63.54,63.54 60,73 56.46,63.54 47,60 56.46,56.46" fill="#111111"/></svg></div><small>1-Color Print</small></div>
+      <div class="family">
+        <small>Sub-brand lockup test</small>
+        <div><b>Septa</b>Menu · <b>Septa</b>Events · <b>Spark</b> OS</div>
+      </div>
+    </div>
+
+    <p class="desc">Seven swept iris blades framing a razor-sharp central diamond spark. Visualizes perception, clarity, and “AI: The Seventh Sense.”</p>
+    <p class="why"><strong>Why it works:</strong> Unique silhouette that looks great animated on loading screens and hero canvases.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <span class="tag">SYSTEMS · PLATFORM STORY</span>
+        <h2>04 · Constellation (6 + 1)</h2>
+      </div>
+      <div class="dl">
+        <a href="logos/v2/node.svg" download>Light SVG</a>
+        <a href="logos/v2/node-dark.svg" download>Dark SVG</a>
+        <a href="logos/v2/node-mono.svg" download>Mono SVG</a>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="var(--accent)"/><circle cx="92.04" cy="41.5" r="9" fill="var(--accent)"/><circle cx="92.04" cy="78.5" r="9" fill="var(--accent)"/><circle cx="60" cy="97" r="9" fill="var(--accent)"/><circle cx="27.96" cy="78.5" r="9" fill="var(--accent)"/><circle cx="27.96" cy="41.5" r="9" fill="var(--accent)"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary)"/></svg><span>Light</span></div>
+      <div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="var(--accent)"/><circle cx="92.04" cy="41.5" r="9" fill="var(--accent)"/><circle cx="92.04" cy="78.5" r="9" fill="var(--accent)"/><circle cx="60" cy="97" r="9" fill="var(--accent)"/><circle cx="27.96" cy="78.5" r="9" fill="var(--accent)"/><circle cx="27.96" cy="41.5" r="9" fill="var(--accent)"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary)"/></svg><span>Warm Cream</span></div>
+      <div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="#F8FAFC"/><circle cx="92.04" cy="41.5" r="9" fill="#F8FAFC"/><circle cx="92.04" cy="78.5" r="9" fill="#F8FAFC"/><circle cx="60" cy="97" r="9" fill="#F8FAFC"/><circle cx="27.96" cy="78.5" r="9" fill="#F8FAFC"/><circle cx="27.96" cy="41.5" r="9" fill="#F8FAFC"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary-dark)"/></svg><span>Dark UI</span></div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="var(--accent)"/><circle cx="92.04" cy="41.5" r="9" fill="var(--accent)"/><circle cx="92.04" cy="78.5" r="9" fill="var(--accent)"/><circle cx="60" cy="97" r="9" fill="var(--accent)"/><circle cx="27.96" cy="78.5" r="9" fill="var(--accent)"/><circle cx="27.96" cy="41.5" r="9" fill="var(--accent)"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary)"/></svg><span class="wm">Septa<span>Spark</span></span></div>
+      <div class="lockup dark-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="#F8FAFC"/><circle cx="92.04" cy="41.5" r="9" fill="#F8FAFC"/><circle cx="92.04" cy="78.5" r="9" fill="#F8FAFC"/><circle cx="60" cy="97" r="9" fill="#F8FAFC"/><circle cx="27.96" cy="78.5" r="9" fill="#F8FAFC"/><circle cx="27.96" cy="41.5" r="9" fill="#F8FAFC"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary-dark)"/></svg><span class="wm">Septa<span>Spark</span></span></div>
+    </div>
+
+    <div class="stress">
+      <div class="s-item"><div class="app-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="var(--accent)"/><circle cx="92.04" cy="41.5" r="9" fill="var(--accent)"/><circle cx="92.04" cy="78.5" r="9" fill="var(--accent)"/><circle cx="60" cy="97" r="9" fill="var(--accent)"/><circle cx="27.96" cy="78.5" r="9" fill="var(--accent)"/><circle cx="27.96" cy="41.5" r="9" fill="var(--accent)"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary)"/></svg></div><small>App Icon</small></div>
+      <div class="s-item"><div class="fav-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="var(--accent)"/><circle cx="92.04" cy="41.5" r="9" fill="var(--accent)"/><circle cx="92.04" cy="78.5" r="9" fill="var(--accent)"/><circle cx="60" cy="97" r="9" fill="var(--accent)"/><circle cx="27.96" cy="78.5" r="9" fill="var(--accent)"/><circle cx="27.96" cy="41.5" r="9" fill="var(--accent)"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary)"/></svg></div><small>32px Tab</small></div>
+      <div class="s-item"><div class="fav-16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="var(--accent)"/><circle cx="92.04" cy="41.5" r="9" fill="var(--accent)"/><circle cx="92.04" cy="78.5" r="9" fill="var(--accent)"/><circle cx="60" cy="97" r="9" fill="var(--accent)"/><circle cx="27.96" cy="78.5" r="9" fill="var(--accent)"/><circle cx="27.96" cy="41.5" r="9" fill="var(--accent)"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="var(--primary)"/></svg></div><small>16px</small></div>
+      <div class="s-item"><div class="mono-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><line x1="60" y1="23" x2="92.04" y2="41.5" stroke="#111111" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="23" stroke="#111111" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="41.5" x2="92.04" y2="78.5" stroke="#111111" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="41.5" stroke="#111111" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="92.04" y1="78.5" x2="60" y2="97" stroke="#111111" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="92.04" y2="78.5" stroke="#111111" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="60" y1="97" x2="27.96" y2="78.5" stroke="#111111" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="60" y2="97" stroke="#111111" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="78.5" x2="27.96" y2="41.5" stroke="#111111" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="78.5" stroke="#111111" stroke-width="4" stroke-linecap="round" opacity="0.22"/><line x1="27.96" y1="41.5" x2="60" y2="23" stroke="#111111" stroke-width="4.5" stroke-linecap="round" opacity="0.22"/>
+    <line x1="60" y1="60" x2="27.96" y2="41.5" stroke="#111111" stroke-width="4" stroke-linecap="round" opacity="0.22"/><circle cx="60" cy="23" r="9" fill="#111111"/><circle cx="92.04" cy="41.5" r="9" fill="#111111"/><circle cx="92.04" cy="78.5" r="9" fill="#111111"/><circle cx="60" cy="97" r="9" fill="#111111"/><circle cx="27.96" cy="78.5" r="9" fill="#111111"/><circle cx="27.96" cy="41.5" r="9" fill="#111111"/><polygon points="60,44 64.24,55.76 76,60 64.24,64.24 60,76 55.76,64.24 44,60 55.76,55.76" fill="#111111"/></svg></div><small>1-Color Print</small></div>
+      <div class="family">
+        <small>Sub-brand lockup test</small>
+        <div><b>Septa</b>Menu · <b>Septa</b>Events · <b>Spark</b> OS</div>
+      </div>
+    </div>
+
+    <p class="desc">Six balanced structural nodes connected to one central spark node — representing the six senses plus AI, and your product suite.</p>
+    <p class="why"><strong>Why it works:</strong> Pairs naturally with sub-products (SeptaMenu, SeptaEvents, Spark Life OS).</p>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <span class="tag">MINIMAL · MONOCHROME KING</span>
+        <h2>05 · Folded Seven</h2>
+      </div>
+      <div class="dl">
+        <a href="logos/v2/cut7.svg" download>Light SVG</a>
+        <a href="logos/v2/cut7-dark.svg" download>Dark SVG</a>
+        <a href="logos/v2/cut7-mono.svg" download>Mono SVG</a>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="var(--accent)"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary)" fill-opacity="0.28"/>
+</svg><span>Light</span></div>
+      <div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="var(--accent)"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary)" fill-opacity="0.28"/>
+</svg><span>Warm Cream</span></div>
+      <div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="#F8FAFC"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary-dark)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary-dark)" fill-opacity="0.28"/>
+</svg><span>Dark UI</span></div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="var(--accent)"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary)" fill-opacity="0.28"/>
+</svg><span class="wm">Septa<span>Spark</span></span></div>
+      <div class="lockup dark-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="#F8FAFC"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary-dark)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary-dark)" fill-opacity="0.28"/>
+</svg><span class="wm">Septa<span>Spark</span></span></div>
+    </div>
+
+    <div class="stress">
+      <div class="s-item"><div class="app-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="var(--accent)"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary)" fill-opacity="0.28"/>
+</svg></div><small>App Icon</small></div>
+      <div class="s-item"><div class="fav-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="var(--accent)"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary)" fill-opacity="0.28"/>
+</svg></div><small>32px Tab</small></div>
+      <div class="s-item"><div class="fav-16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="var(--accent)"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="var(--primary)"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="var(--primary)" fill-opacity="0.28"/>
+</svg></div><small>16px</small></div>
+      <div class="s-item"><div class="mono-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="20" y="20" width="80" height="22" rx="5" fill="#111111"/>
+  <path d="M98 24 L62 102 H36 L72 42 H98 Z" fill="#111111"/>
+  <rect x="20" y="54" width="22" height="22" rx="5" fill="#111111" fill-opacity="0.28"/>
+</svg></div><small>1-Color Print</small></div>
+      <div class="family">
+        <small>Sub-brand lockup test</small>
+        <div><b>Septa</b>Menu · <b>Septa</b>Events · <b>Spark</b> OS</div>
+      </div>
+    </div>
+
+    <p class="desc">A geometric architectural ribbon forming a modern 7 with a subtle counterweight block. Built to scale down cleanly to 12px.</p>
+    <p class="why"><strong>Why it works:</strong> Strongest single-color mark for engraved standees, PDFs, stamps, and favicons.</p>
+  </article>
+
+  <article class="card">
+    <div class="card-top">
+      <div>
+        <span class="tag">CLEAN · SUB-BRAND SYSTEM</span>
+        <h2>06 · Orbital Spark</h2>
+      </div>
+      <div class="dl">
+        <a href="logos/v2/orb.svg" download>Light SVG</a>
+        <a href="logos/v2/orb-dark.svg" download>Dark SVG</a>
+        <a href="logos/v2/orb-mono.svg" download>Mono SVG</a>
+      </div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="stage light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary)"/>
+</svg><span>Light</span></div>
+      <div class="stage cream"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary)"/>
+</svg><span>Warm Cream</span></div>
+      <div class="stage dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary-dark)"/>
+</svg><span>Dark UI</span></div>
+    </div>
+
+    <div class="lockup-row">
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary)"/>
+</svg><span class="wm">Septa<span>Spark</span></span></div>
+      <div class="lockup dark-l"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary-dark)"/>
+</svg><span class="wm">Septa<span>Spark</span></span></div>
+    </div>
+
+    <div class="stress">
+      <div class="s-item"><div class="app-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary)"/>
+</svg></div><small>App Icon</small></div>
+      <div class="s-item"><div class="fav-32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary)"/>
+</svg></div><small>32px Tab</small></div>
+      <div class="s-item"><div class="fav-16"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="var(--primary)"/>
+</svg></div><small>16px</small></div>
+      <div class="s-item"><div class="mono-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 18 A42 42 0 1 0 102 60" fill="none" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <polygon points="84,18 89,31 102,36 89,41 84,54 79,41 66,36 79,31" fill="#111111"/>
+</svg></div><small>1-Color Print</small></div>
+      <div class="family">
+        <small>Sub-brand lockup test</small>
+        <div><b>Septa</b>Menu · <b>Septa</b>Events · <b>Spark</b> OS</div>
+      </div>
+    </div>
+
+    <p class="desc">An open precision ring with a single 4-point spark seated in the upper-right notch. Quiet, confident, Linear/Vercel restraint.</p>
+    <p class="why"><strong>Why it works:</strong> Easiest to adapt into matching icons for Menu, Events, and Life OS.</p>
+  </article>
+  </div>
+
+  <footer>
+    <span>Added as standalone <code>logos-v2.html</code> + <code>logos/v2/*.svg</code> (zero edits to <code>index.html</code>).</span>
+    <span>SeptaSpark Technologies · 2027</span>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('[data-set]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.dataset.theme = btn.dataset.set;
+      document.querySelectorAll('[data-set]').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+</script>
+</body>
+</html>
